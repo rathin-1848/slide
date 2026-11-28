@@ -40,21 +40,22 @@ Open `http://localhost:3000` in your browser.
 npm run build
 ```
 
-This generates the static site inside `dist/` configured with base path `/paradox-slides/`.
+This generates the static site inside `dist/` with base path `/` by default (ready for Vercel, Netlify, Cloudflare Pages, and `npm run preview`). You can override the base path at build time via `VITE_BASE_PATH=/subpath/ npm run build`.
 
 ---
+
+## Vercel / Netlify / Cloudflare Pages Deployment
+
+1. Push this repository to GitHub.
+2. Import the repository in **Vercel** (preset: **Vite**, build command: `npm run build`, output directory: `dist`). `vercel.json` is already included.
+3. Deploy — assets are served from `/` automatically with zero extra configuration.
 
 ## GitHub Pages Deployment
 
 1. Push this repository to GitHub with the default branch named `main`.
-2. Verify the repository name is `paradox-slides` (matching `base: '/paradox-slides/'` in `vite.config.ts`). If you fork or rename the repository, update the `base` path in `vite.config.ts` to `'/<your-repo-name>/'`.
-3. In your GitHub repository, open **Settings → Pages**.
-4. Under **Build and deployment → Source**, choose **GitHub Actions**.
-5. Every push to `main` automatically runs `.github/workflows/deploy.yml`, builds `dist/`, and publishes to `https://<your-username>.github.io/paradox-slides/`.
-
-### Free Static Hosting Alternatives
-
-You can also deploy the `dist/` folder directly to **Cloudflare Pages**, **Netlify**, or **Vercel** as a static site (set `base` to `'/'` in `vite.config.ts` when hosting at a root domain).
+2. In your GitHub repository, open **Settings → Pages**.
+3. Under **Build and deployment → Source**, choose **GitHub Actions**.
+4. Every push to `main` runs `.github/workflows/deploy.yml`, automatically sets the base path to `/<your-repo-name>/` (or `/` for `<user>.github.io` repos), builds `dist/`, and publishes to GitHub Pages.
 
 ---
 

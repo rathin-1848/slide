@@ -7,7 +7,11 @@ import { VitePWA } from 'vite-plugin-pwa';
 
 export default defineConfig(({ command }) => {
   const isServe = command === 'serve';
-  const base = isServe ? '/' : '/paradox-slides/';
+  const explicitBase = process.env.VITE_BASE_PATH?.trim();
+  const isGitHubActions = process.env.GITHUB_ACTIONS === 'true' && !process.env.VERCEL;
+  const ghRepo = process.env.GITHUB_REPOSITORY?.split('/')[1];
+  const ghPagesBase = ghRepo && !ghRepo.endsWith('.github.io') ? `/${ghRepo}/` : '/';
+  const base = isServe ? '/' : explicitBase || (isGitHubActions ? ghPagesBase : '/');
 
   return {
     base,
